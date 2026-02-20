@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON RYLLIKI CASINO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Фоновые частицы -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Навигация -->
+    <nav class="nav">
+        <div class="logo">⚡ NEON CASINO</div>
+        <div class="balance-display">
+            <span class="balance-label">BALANCE</span>
+            <span class="balance-amount" id="totalBalance">10000</span>
+            <span class="currency">RYL</span>
+        </div>
+        <button class="reset-btn" onclick="resetBalance()">↻ Reset</button>
+    </nav>
+
+    <!-- Меню игр -->
+    <div class="game-menu" id="gameMenu">
+        <div class="game-card" onclick="loadGame('slots')">
+            <div class="game-icon">🎰</div>
+            <h3>MULTI-LINE SLOTS</h3>
+            <p>20 линий выплат</p>
+            <div class="neon-line"></div>
+        </div>
+
+        <div class="game-card" onclick="loadGame('roulette')">
+            <div class="game-icon">🎯</div>
+            <h3>NEON ROULETTE</h3>
+            <p>Классическая рулетка</p>
+            <div class="neon-line"></div>
+        </div>
+
+        <div class="game-card" onclick="loadGame('crash')">
+            <div class="game-icon">📈</div>
+            <h3>CRASH</h3>
+            <p>Успей забрать!</p>
+            <div class="neon-line"></div>
+        </div>
+
+        <div class="game-card" onclick="loadGame('dice')">
+            <div class="game-icon">🎲</div>
+            <h3>DICE</h3>
+            <p>Больше/меньше</p>
+            <div class="neon-line"></div>
+        </div>
+
+        <div class="game-card" onclick="loadGame('plinko')">
+            <div class="game-icon">🔴</div>
+            <h3>PLINKO</h3>
+            <p>Пинбол с множителями</p>
+            <div class="neon-line"></div>
+        </div>
+    </div>
+
+    <!-- Контейнер игры -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <button class="back-btn" onclick="showMenu()">← МЕНЮ</button>
+        <div id="gameContent"></div>
+    </div>
+
+    <!-- Модальное окно выигрыша -->
+    <div class="win-modal" id="winModal">
+        <div class="win-content">
+            <h2 class="glitch" data-text="BIG WIN">BIG WIN</h2>
+            <div class="win-amount" id="winAmount">+1000 RYL</div>
+            <div class="multiplier" id="winMultiplier">x10</div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/slots.js"></script>
+    <script src="js/roulette.js"></script>
+    <script src="js/crash.js"></script>
+    <script src="js/dice.js"></script>
+    <script src="js/plinko.js"></script>
+</body>
+
+</html>
